@@ -1,0 +1,98 @@
+<mvc:View
+    xmlns:table="sap.ui.table"
+    controllerName="com.employee.crud.v2.employeeodatav2segw.controller.EmployeeApp"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:p="sap.m.plugins"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <Table items="{/EmployeeDataSet}" id="idTable">
+            <headerToolbar>
+                <OverflowToolbar>
+                    <content>
+                        <Title
+                            text="Employee Details"
+                            titleStyle="H4"
+                        />
+                        <ToolbarSpacer />
+                        <Button
+                            text="Add Employee"
+                            press="onAddEmployeeBtnPress"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                        />
+                    </content>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column width="8em">
+                    <Text text="EmpId" />
+                </Column>
+                <Column width="8em">
+                    <Text text="EmpName" />
+                </Column>
+                <Column width="8em">
+                    <Text text="EmpMobilenum" />
+                </Column>
+                <Column width="8em">
+                    <Text text="EmpEmailid" />
+                </Column>
+                <Column width="8em">
+                    <Text text="EmpSalary" />
+                </Column>
+                <Column width="8em">
+                    <Text text="EmpAddress" />
+                </Column>
+                <Column width="10em">
+                    <Text text="Actions" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Label
+                            text="{EmpId}"
+                            design="Bold"
+                        />
+                        <Label
+                            text="{EmpName}"
+                            design="Bold"
+                        />
+                        <Label
+                            text="{EmpMobilenum}"
+                            design="Bold"
+                        />
+                        <Label
+                            text="{EmpEmailid}"
+                            design="Bold"
+                        />
+                        <Label
+                            text="{EmpSalary}"
+                            design="Bold"
+                        />
+                        <Label
+                            text="{EmpAddress}"
+                            design="Bold"
+                        />
+                        <HBox>
+                            <Button
+                                text="Edit"
+                                press="onEditPress"
+                                icon="sap-icon://edit"
+                            />
+                            <Button
+                                text="Delete"
+                                press="onDeletePress"
+                                icon="sap-icon://delete"
+                            />
+                        </HBox>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>

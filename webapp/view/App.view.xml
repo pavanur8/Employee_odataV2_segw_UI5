@@ -1,0 +1,7 @@
+<mvc:View controllerName="com.employee.crud.v2.employeeodatav2segw.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <App id="app">
+    </App>
+</mvc:View>

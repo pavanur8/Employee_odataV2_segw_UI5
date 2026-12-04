@@ -1,0 +1,162 @@
+<!-- <c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+    <Dialog title="Create New Employee" titleAlignment="Center" id="addEmployeeDialog" contentWidth="22rem">
+        <content>
+            <VBox class="sapUiSmallMargin"  alignContent="Center">
+                <HBox class="sapUiTinyMarginBottom">
+                    <Label text="EmpId" width="8rem"/>
+                    <Input value="{EmpAddModel>/employee/EmpId}"/>
+                </HBox>
+                <HBox class="sapUiTinyMarginBottom">
+                    <Label text="EmpName" width="8rem"/>
+                    <Input value="{EmpAddModel>/employee/EmpName}"/>
+                </HBox>
+                <HBox class="sapUiTinyMarginBottom">
+                    <Label text="EmpMobilenum" width="8rem"/>
+                    <Input value="{EmpAddModel>/employee/EmpMobilenum}"/>
+                </HBox>
+                <HBox class="sapUiTinyMarginBottom">
+                    <Label text="EmpEmailid" width="8rem"/>
+                    <Input value="{EmpAddModel>/employee/EmpEmailid}"/>
+                </HBox>
+                <HBox>
+                    <Label text="EmpSalary" width="8rem" />
+                    <Input value="{EmpAddModel>/employee/EmpSalary}" placeholder="e.g.10,000"/>
+                </HBox>
+                <HBox>
+                    <Label text="EmpAddress" width="8rem"/>
+                    <Input value="{EmpAddModel>/employee/EmpAddress}"/>
+                </HBox>
+            </VBox>
+        </content>
+        <endButton>
+            <Button text="Cancel" press="handleDialogClose"/>
+        </endButton>
+        <beginButton>
+            <Button text="Add" press="handleAddEmployee"></Button>
+        </beginButton>
+    </Dialog>
+</c:FragmentDefinition> -->
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="addEmployeeDialog"
+        title="Create New Employee"
+        titleAlignment="Center"
+        icon="sap-icon://add-employee"
+        contentWidth="26rem"
+        draggable="true"
+        resizable="true"
+        class="sapUiContentPadding"
+    >
+        <content>
+            <VBox
+                width="100%"
+                class="sapUiSmallMarginTop"
+            >
+                <f:SimpleForm
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false"
+                >
+                    <f:content>
+                        <Label
+                            text="Employee Id"
+                            labelFor="inpEmpId"
+                        />
+                        <Input
+                            id="inpEmpId"
+                            value="{EmpAddModel>/employee/EmpId}"
+                            placeholder="e.g. EMP001"
+                            editable="true"
+                        />
+
+                        <Label
+                            text="Employee Name"
+                            labelFor="inpEmpName"
+                        />
+                        <Input
+                            id="inpEmpName"
+                            value="{EmpAddModel>/employee/EmpName}"
+                            placeholder="e.g. John Doe"
+                        />
+
+                        <Label
+                            text="Mobile Number"
+                            labelFor="inpEmpMobile"
+                        />
+                        <Input
+                            id="inpEmpMobile"
+                            type="Tel"
+                            value="{EmpAddModel>/employee/EmpMobilenum}"
+                            placeholder="e.g. 9876543210"
+                            maxLength="10"
+                        />
+
+                        <Label
+                            text="Email Id"
+                            labelFor="inpEmpEmail"
+                        />
+                        <Input
+                            id="inpEmpEmail"
+                            type="Email"
+                            value="{EmpAddModel>/employee/EmpEmailid}"
+                            placeholder="e.g. john@company.com"
+                        />
+
+                        <Label
+                            text="Salary"
+                            labelFor="inpEmpSalary"
+                        />
+                        <Input
+                            id="inpEmpSalary"
+                            type="Number"
+                            value="{EmpAddModel>/employee/EmpSalary}"
+                            placeholder="e.g. 10000"
+                        />
+
+                        <Label
+                            text="Address"
+                            labelFor="inpEmpAddress"
+                        />
+                        <TextArea
+                            id="inpEmpAddress"
+                            value="{EmpAddModel>/employee/EmpAddress}"
+                            rows="2"
+                            placeholder="e.g. 12, MG Road, Bengaluru"
+                            growing="true"
+                            growingMaxLines="4"
+                        />
+                    </f:content>
+                </f:SimpleForm>
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Add"
+                type="Emphasized"
+                icon="sap-icon://add"
+                press="handleAddEmployee"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                text="Cancel"
+                press="handleDialogClose"
+            />
+        </endButton>
+    </Dialog>
+</c:FragmentDefinition>
